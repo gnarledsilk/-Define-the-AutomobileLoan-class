@@ -1,0 +1,55 @@
+# Define the AutomobileLoan class
+class AutomobileLoan:
+    def __init__(self):
+        self.__loan_number = 0
+        self.__make = ""
+        self.__model = ""
+        self.__balance = 0.0
+
+    # Setters
+    def set_loan_number(self, loan_number):
+        self.__loan_number = loan_number
+
+    def set_make(self, make):
+        self.__make = make
+
+    def set_model(self, model):
+        self.__model = model
+
+    def set_balance(self, balance):
+        self.__balance = balance
+
+    # Method to display all loan information
+    def display_loan_info(self):
+        print(f"Loan Number: {self.__loan_number}")
+        print(f"Automobile Make: {self.__make}")
+        print(f"Automobile Model: {self.__model}")
+        print(f"Loan Balance: ${self.__balance:.2f}")
+        print("-" * 30)
+
+# Example usage
+def main():
+    # Create a list to hold multiple AutomobileLoan objects
+    loans = []
+
+    # Prompt the user to enter data for 2 loans (you can increase this)
+    for i in range(2):
+        print(f"Enter details for Loan #{i+1}:")
+        loan = AutomobileLoan()
+        
+        loan.set_loan_number(int(input("Loan Number: ")))
+        loan.set_make(input("Automobile Make: "))
+        loan.set_model(input("Automobile Model: "))
+        loan.set_balance(float(input("Loan Balance: ")))
+
+        loans.append(loan)
+        print()
+
+    # Display all loan information
+    print("All Loan Information:")
+    for loan in loans:
+        loan.display_loan_info()
+
+# Run the program
+if __name__ == "__main__":
+    main()
